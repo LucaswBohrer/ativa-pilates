@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/*
+ * Paleta derivada pelo método da proporção áurea (reel @jorgedaweb),
+ * a partir do vermelho principal da ATIVA #D92323 (HSB 0° · 83,9% · 85,1%):
+ *  destaque = matiz −137,5° → 222,5°, brilho 95%        → #2762F2
+ *  claro    = saturação 61,8%, brilho 81%                → #CF4F4F
+ *  escuro   = brilho 85,1% × 0,382 = 32,5%                → #530D0D
+ * V3: os mesmos tokens, usados duros — papel quente, tinta bordô,
+ * vermelho e azul em blocos chapados. Pastel só como respiro raro.
+ */
+@theme {
+  --color-principal: #d92323;
+  --color-destaque: #2762f2;
+  --color-claro: #cf4f4f;
+  --color-escuro: #530d0d;
+  --color-papel: #f6f1e7;
+  --color-areia: #e7d7bd;
+  --color-ceu: #dbe5fd;
+  --color-ceu-2: #c3d4fb;
+  --color-tinta: #2a0b0b;
+  --color-corpo: #5d3b37;
+  --font-display: var(--font-barlow-cond), "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: var(--font-barlow), "Barlow", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-principal); color: #fff; }
+
+/* Grão de papel impresso sobre tudo, bem sutil */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.06'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Pauta de caderno/ficha */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(83, 13, 13, 0.09) 31px,
+    rgba(83, 13, 13, 0.09) 32px
+  );
+}
+
+/* Sombra dura de impresso */
+.hard { box-shadow: 7px 7px 0 0 var(--color-escuro); }
+.hard-red { box-shadow: 7px 7px 0 0 var(--color-principal); }
+.hard-blue { box-shadow: 7px 7px 0 0 var(--color-destaque); }
+.hard-sm { box-shadow: 4px 4px 0 0 var(--color-escuro); }
+
+/* Fita adesiva */
+.tape {
+  background: linear-gradient(100deg, rgba(231, 215, 189, 0.92), rgba(231, 215, 189, 0.75));
+  box-shadow: 0 1px 3px rgba(42, 11, 11, 0.18);
+  backdrop-filter: blur(1px);
+}
+
+/* Carimbo */
+.stamp {
+  border: 3px double currentColor;
+  letter-spacing: 0.14em;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.92 0.08'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 120px;
+}
+
+/* Linha de corte (tesoura) */
+.cutline {
+  background-image: linear-gradient(to right, var(--color-claro) 55%, transparent 45%);
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+/* Furos de fichário */
+.punch {
+  background-image: radial-gradient(circle at center, var(--color-papel) 5.5px, rgba(42, 11, 11, 0.28) 6px, transparent 7px);
+  background-size: 100% 64px;
+  background-repeat: repeat-y;
+  background-position: center 18px;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
